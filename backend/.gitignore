@@ -1,18 +1,44 @@
+# Composer
+/vendor
+
+# Node
 /node_modules
+
+# Laravel Build
 /public/build
 /public/hot
 /public/storage
+
+# Keys
 /storage/*.key
-/vendor
+
+# Environment
 .env
-.env.backup
-.env.production
-.env.testing
+.env.*
+!.env.example
+
+# PHPUnit
 .phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/.fleet
+
+# Logs
+/storage/logs/*.log
+
+# Cache
+/bootstrap/cache/*.php
+
+# IDE
 /.idea
 /.vscode
+/.fleet
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug
+npm-debug.log
+yarn-error.log
+
+# Homestead
+Homestead.json
+Homestead.yaml

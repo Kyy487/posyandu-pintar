@@ -1,20 +1,36 @@
 # dependencies
 node_modules/
 
-# env files (SANGAT PENTING)
+# env
 .env
+.env.*
+!.env.example
 
-# log files
-npm-debug.log
-yarn-error.log
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
 
-# Mac OS
+# Baileys
+auth_info_baileys/
+
+# Sessions
+sessions/
+session/
+
+# whatsapp-web.js
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Temporary
+tmp/
+temp/
+
+# IDE
+.vscode
+.idea
+
+# OS
 .DS_Store
-
-# WA SESSIONS & AUTHENTICATION (SANGAT FATAL JIKA BOCOR)
-/auth_info_baileys/
-/sessions/
-/session/
-/.wwebjs_auth/
-/.wwebjs_cache/
-*.json
+Thumbs.db
