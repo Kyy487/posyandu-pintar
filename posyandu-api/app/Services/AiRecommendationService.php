@@ -24,18 +24,54 @@ class AiRecommendationService
 
         $usiaBulan = 0;
         $jenisKelamin = 'N/A';
+        $history = [];
 
         if ($skor->skorable_type === 'App\Models\PengukuranBalita') {
             $balita = $measurement->balita;
             if ($balita) {
                 $usiaBulan = $balita->getUsiaBulanPada($measurement->tanggal->format('Y-m-d'));
                 $jenisKelamin = $balita->jenis_kelamin;
+                
+                $history = $balita->pengukuran()
+                    ->where('tanggal', '<=', $measurement->tanggal)
+                    ->orderBy('tanggal', 'desc')
+                    ->limit(6)
+                    ->get()
+                    ->map(function ($p) use ($balita) {
+                        return [
+                            'tanggal' => $p->tanggal->format('Y-m-d'),
+                            'berat_badan' => (float)$p->berat_badan,
+                            'tinggi_badan' => (float)$p->tinggi_badan,
+                            'usia_bulan' => $balita->getUsiaBulanPada($p->tanggal->format('Y-m-d')),
+                        ];
+                    })
+                    ->reverse()
+                    ->values()
+                    ->toArray();
             }
         } elseif ($skor->skorable_type === 'App\Models\PengukuranBumil') {
             $bumil = $measurement->bumil;
             if ($bumil) {
                 $usiaBulan = $bumil->getUsiaKandunganMingguPada($measurement->tanggal->format('Y-m-d'));
                 $jenisKelamin = 'N/A';
+                
+                $history = $bumil->pengukuran()
+                    ->where('tanggal', '<=', $measurement->tanggal)
+                    ->orderBy('tanggal', 'desc')
+                    ->limit(6)
+                    ->get()
+                    ->map(function ($p) use ($bumil) {
+                        return [
+                            'tanggal' => $p->tanggal->format('Y-m-d'),
+                            'berat_badan' => (float)$p->berat_badan,
+                            'lila' => (float)$p->lila,
+                            'hb' => $p->hb ? (float)$p->hb : null,
+                            'usia_kandungan_minggu' => $bumil->getUsiaKandunganMingguPada($p->tanggal->format('Y-m-d')),
+                        ];
+                    })
+                    ->reverse()
+                    ->values()
+                    ->toArray();
             }
         }
 
@@ -47,6 +83,8 @@ class AiRecommendationService
                 'jenis_kelamin' => $jenisKelamin,
                 'usia_bulan' => $usiaBulan,
                 'status' => $status,
+                'z_score' => $skor->z_score !== null ? (float)$skor->z_score : null,
+                'history' => $history,
             ]);
 
             if ($response->successful()) {
