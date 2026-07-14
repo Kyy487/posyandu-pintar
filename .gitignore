@@ -1,22 +1,77 @@
-# OS
+# OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# IDE
-.vscode
-.idea
+# IDE & Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
 
 # Archives
 *.zip
 *.rar
 *.7z
+*.tar.gz
 
-# Logs
+# Global log files
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Coverage
-coverage/
+# Environment Configuration Files (Sensitive)
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/posyandu-api/.env
+**/posyandu-api/.env.*
+**/posyandu-web/.env
+**/posyandu-web/.env.*
+**/wa-gateway/.env
+**/wa-gateway/.env.*
+**/posyandu-ai/.env
 
-# Temp
+# Dependency directories
+node_modules/
+vendor/
+**/node_modules/
+**/vendor/
+
+# Next.js Build Artifacts
+**/posyandu-web/.next/
+**/posyandu-web/out/
+**/posyandu-web/*.tsbuildinfo
+**/posyandu-web/next-env.d.ts
+
+# Laravel Storage & Framework Cache
+**/posyandu-api/storage/framework/cache/data/*
+**/posyandu-api/storage/framework/sessions/*
+**/posyandu-api/storage/framework/views/*
+**/posyandu-api/storage/logs/*
+**/posyandu-api/storage/*.key
+**/posyandu-api/bootstrap/cache/*.php
+
+# WhatsApp Gateway auth and caches
+**/wa-gateway/.wwebjs_auth/
+**/wa-gateway/.wwebjs_cache/
+**/wa-gateway/session/
+**/wa-gateway/sessions/
+
+# Python AI Service Artifacts
+**/posyandu-ai/__pycache__/
+**/posyandu-ai/*.pyc
+**/posyandu-ai/venv/
+**/posyandu-ai/.venv/
+**/posyandu-ai/env/
+
+# Temp folders
 tmp/
 temp/
